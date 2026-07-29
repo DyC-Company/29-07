@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi hermosa Cristina 🦕❤️</title>
+    <!-- Aquí importamos las letras bonitas desde Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Fondo animado (Dinosaurios y Corazones) -->
+    <div id="animation-container"></div>
+
+    <div class="main-content">
+        
+        <!-- 1. PANTALLA DE LOGIN -->
+        <div id="login-screen" class="glass-panel">
+            <h1>Feliz Aniversario, Cristina 🦕❤️</h1>
+            <p class="mensaje-romantico">
+                Eres la persona más importante en mi vida y cada día a tu lado me hace inmensamente feliz.
+            </p>
+            <div class="login-box">
+                <p>Ingresa la fecha en la que me hiciste el hombre más feliz (DDMMAAAA):</p>
+                <input type="password" id="password" placeholder="Ej: 03022005">
+                <button onclick="verificarPassword()">Entrar a nuestro mundo</button>
+                <p id="error-msg" class="oculto">Esa no es la fecha, mi amor 😅 Intenta de nuevo.</p>
+            </div>
+        </div>
+
+        <!-- 2. MENÚ PRINCIPAL -->
+        <div id="menu-screen" class="oculto">
+            <h2 class="titulo-seccion">Elige un recuerdo, mi amor</h2>
+            <div class="menu-container">
+                <div class="menu-card" onclick="mostrarSeccion('section-music')">
+                    <div class="icon">🎵</div>
+                    <h3>Nuestras Canciones</h3>
+                    <p>La banda sonora de nuestra historia</p>
+                </div>
+                <div class="menu-card" onclick="mostrarSeccion('section-photos')">
+                    <div class="icon">📸</div>
+                    <h3>Nuestras Fotos</h3>
+                    <p>Momentos mágicos a tu lado</p>
+                </div>
+                <div class="menu-card" onclick="mostrarSeccion('section-videos')">
+                    <div class="icon">🎬</div>
+                    <h3>Nuestros Videos</h3>
+                    <p>Recuerdos en movimiento</p>
+                </div>
+                <!-- NUEVA TARJETA: EN CONSTRUCCIÓN -->
+                <div class="menu-card" onclick="mostrarSeccion('section-future')">
+                    <div class="icon">🚧</div>
+                    <h3>En construcción...</h3>
+                    <p>Nuestro futuro juntos</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. SECCIÓN: CANCIONES -->
+        <div id="section-music" class="section-pantalla oculto glass-panel">
+            <button class="btn-volver" onclick="volverMenu()">⬅ Volver al menú</button>
+            <h2 class="titulo-seccion">Nuestras Canciones 🎧</h2>
+
+            <!-- Reproductor Inteligente -->
+            <div class="custom-player">
+                <h3 id="track-title" style="color: #006064;">Cargando música...</h3>
+                <audio id="main-audio" controls></audio>
+
+                <div class="player-controls">
+                    <button onclick="prevSong()" class="btn-player">⏮</button>
+                    <button onclick="toggleShuffle()" id="btn-shuffle" class="btn-player">🔀 OFF</button>
+                    <button onclick="nextSong()" class="btn-player">⏭</button>
+                </div>
+
+                <!-- Contenedor donde se inyectará la lista de canciones -->
+                <ul id="playlist-list" class="playlist-ui"></ul>
+            </div>
+        </div>
+
+        <!-- 4. SECCIÓN: FOTOS -->
+        <div id="section-photos" class="section-pantalla oculto">
+            <div class="header-fotos">
+                <button class="btn-volver" onclick="volverMenu()">⬅ Volver</button>
+                <h2 class="titulo-seccion">Nuestras Fotos 📸</h2>
+            </div>
+            
+            <section class="collage">
+                <div class="photo-card vertical" data-msg="Eres mi presente y el futuro que siempre soñé."><img src="img/foto5.jpeg" alt="Cristina"></div>
+                <div class="photo-card big" data-msg="Tu sonrisa es mi parte favorita de todos los días."><img src="img/foto2.jpeg" alt="Cristina"></div>
+                <div class="photo-card" data-msg="Gracias por ser mi paz y mi alegría constante."><img src="img/foto3.jpeg" alt="Cristina"></div>
+                <div class="photo-card big" data-msg="Contigo, hasta los días más simples son mágicos."><img src="img/foto4.jpeg" alt="Cristina"></div>
+                <div class="photo-card" data-msg="Cada momento a tu lado es una aventura increíble."><img src="img/foto1.jpeg" alt="Cristina"></div>
+                <div class="photo-card vertical" data-msg="Te amo hoy, mañana y siempre."><img src="img/foto6.jpeg" alt="Cristina"></div>
+                <div class="photo-card" data-msg="grrrr... te amo mua"><img src="img/foto7.jpeg" alt="Cristina"></div>
+                <div class="photo-card horizontal" data-msg="Por alguna razón te gusta esta foto asi decidí ponerla, mua"><img src="img/foto8.jpeg" alt="Cristina"></div>
+                <div class="photo-card horizontal" data-msg="Probablemente la foto que más me guste de todas las que tenemos."><img src="img/foto9.jpeg" alt="Cristina"></div>
+                <div class="photo-card big" data-msg="Watafak un dinosaurio y una diosa en la misma foto 😯."><img src="img/foto10.jpeg" alt="Cristina"></div>
+                <div class="photo-card big" data-msg="Nosotros en un universo diferente."><img src="img/foto11.jpeg" alt="Cristina"></div>
+                <div class="photo-card" data-msg="Esas caras XD"><img src="img/foto12.jpeg" alt="Cristina"></div>
+              
+
+            </section>
+        </div>
+        <div id="section-videos" class="section-pantalla oculto glass-panel">
+            <button class="btn-volver" onclick="volverMenu()">⬅ Volver al menú</button>
+            <h2 class="titulo-seccion">Nuestros Videos 🎬</h2>
+            <div class="video-grid">
+                <div class="video-card">
+                    <video controls width="100%"><source src="videos/video1.mp4" type="video/mp4"></video>
+                    <p>Un día inolvidable</p>
+                </div>
+                <div class="video-card">
+                    <video controls width="100%"><source src="videos/video6.mp4" type="video/mp4"></video>
+                    <p>Nuestras locuras</p>
+                </div>
+                <div class="video-card">
+                    <video controls width="100%"><source src="videos/video2.mp4" type="video/mp4"></video>
+                    <p>Playita</p>
+                </div>
+                <div class="video-card">
+                    <video controls width="100%"><source src="videos/video5.mp4" type="video/mp4"></video>
+                    <p>Joer que hermosa eres😳</p>
+                </div>
+                <div class="video-card">
+                    <video controls width="100%"><source src="videos/video7.mp4" type="video/mp4"></video>
+                    <p>Y ese tipo tan guapo atrás?</p>
+                </div>
+                <div class="video-card">
+                    <video controls width="100%"><source src="videos/video4.mp4" type="video/mp4"></video>
+                    <p>Joer que hermosa eres x2 😳 </p>
+                </div>
+                <div class="video-card">
+                    <video controls width="100%"><source src="videos/video3.mp4" type="video/mp4"></video>
+                    <p>Un besito rico tuyo necesito pa vivir wa</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="section-future" class="section-pantalla oculto glass-panel">
+            <button class="btn-volver" onclick="volverMenu()">⬅ Volver al menú</button>
+            <h2 class="titulo-seccion">En construcción... 🚧❤️</h2>
+            <div class="futuro-box">
+                <p class="texto-futuro">
+                    Nuestro camino juntos aún se está escribiendo, y mi corazón se acelera solo de pensar en todo lo que nos espera.<br><br>
+                    Tenerte a mi lado ha sido, sin duda alguna, lo más hermoso que me pudo haber pasado en todo este primer año de noviazgo. Eres mi lugar seguro, mi paz y mi aventura favorita.<br><br>
+                    Esta página, al igual que nuestra historia, seguirá creciendo. Esto es solo el comienzo, mi hermosa Cristina. Te amo mucho mi Tilina.
+                </p>
+                <div class="dino-trabajador">🦖💖🦕</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Modal para los mensajes de las fotos -->
+    <div id="modal" class="modal oculto">
+        <div class="modal-content glass-panel">
+            <span class="close-btn" onclick="cerrarModal()">&times;</span>
+            <p id="modal-text">Mensaje aquí</p>
+        </div>
+    </div>
+    <!-- PERSECUCIÓN: SCORBUNNY Y SNOOPY -->
+    <div id="persecucion-animada">
+        <img src="https://media.tenor.com/ydF2NGtrhr8AAAAi/snoopy-peanuts.gif" id="img-snoopy" alt="Snoopy">
+        <img src="https://media.tenor.com/re9lCQZGQ64AAAAi/scorbunny-pokemon.gif" id="img-scorbunny" alt="Scorbunny">
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
